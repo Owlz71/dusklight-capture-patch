@@ -1,0 +1,7 @@
+/target/
+/dist/
+*.log
+*.old
+test_capture.png
+test_replay.mp4
+*.pdb
