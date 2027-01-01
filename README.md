@@ -3,7 +3,7 @@
 一个为 Windows 版 **Dusklight**（《塞尔达传说：黄昏公主》PC 移植版）制作的纯原生轻量 DLL 代理补丁（`version.dll`），使用 **Nintendo Switch Pro 手柄**的截图键（Capture）复刻 Switch 原生体验：
 
 - **短按截图键**（< 0.7 秒松开）：瞬间截取 **仅限 Dusklight 窗口客户区** 的 PNG 截图（不截标题栏与窗口外任何内容），响 1 声提示音。
-- **长按截图键**（按住 ≥ 0.7 秒）：立刻将 **过去 30 秒** 的游戏画面与声音封装保存为 `.mp4` 回放视频，响 2 声提示音。
+- **长按截图键**（按住 ≥ 0.7 秒）：立刻将 **过去最多 30 秒** 的游戏画面与声音封装保存为 `.mp4` 回放视频，响 2 声提示音。保存后自动清空已保存缓存，若距离上次录制不足 30 秒则仅保存新增片段（与原版 Switch 行为一致，不重复录制）。
 
 ## 特性
 
@@ -15,7 +15,7 @@
 
 ## 安装与使用
 
-1. 前往 [Releases](../../releases) 下载最新的 `Dusklight-Capture-Patch-v0.2.0-win64.zip`。
+1. 前往 [Releases](../../releases) 下载最新的 `Dusklight-Capture-Patch-v0.2.1-win64.zip`。
 2. 解压后，将 `version.dll` 和 `dusklight_screenshot.ini` 放入 `dusklight.exe` 所在目录（例如 `E:\NS\Dusklight\`）。
 3. （可选）用记事本打开 `dusklight_screenshot.ini` 修改截图/回放的保存目录或录制参数。
 4. 正常启动 `dusklight.exe` 即可：

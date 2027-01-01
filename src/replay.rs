@@ -322,10 +322,12 @@ impl ReplayRecorder {
         }
     }
 
-    /// Snapshots the last `replay_seconds` of H.264 video + aligned PCM audio without blocking capture.
+    /// Snapshots the last `replay_seconds` of H.264 video + aligned PCM audio without blocking capture,
+    /// then clears the consumed buffer (Switch-style: subsequent saves within `replay_seconds` will only
+    /// contain new footage since the previous save, never duplicating already-saved clips).
     pub fn snapshot(&self) -> Result<ReplaySnapshot, String> {
         let (width, height, fps, bitrate_kbps, encoder_name, sps_pps, video_packets) = {
-            let guard = self
+            let mut guard = self
                 .video_ring
                 .lock()
                 .map_err(|_| "VideoRing mutex poisoned".to_string())?;
@@ -353,7 +355,8 @@ impl ReplayRecorder {
             let start_idx = start_idx
                 .ok_or_else(|| "No keyframe in replay buffer yet".to_string())?;
 
-            let pkts: Vec<EncodedPacket> = guard.packets.iter().skip(start_idx).cloned().collect();
+            let pkts: Vec<EncodedPacket> = guard.packets.drain(start_idx..).collect();
+            guard.packets.clear();
             (
                 guard.width,
                 guard.height,
@@ -366,18 +369,21 @@ impl ReplayRecorder {
         };
 
         let start_hns = video_packets.first().unwrap().pts_hns;
-        let end_hns = video_packets.last().unwrap().pts_hns + 5_000_000;
+        let last_video_pts = video_packets.last().unwrap().pts_hns;
+        let end_hns = last_video_pts + 5_000_000;
 
         let audio_chunks = {
-            let guard = self
+            let mut guard = self
                 .audio_ring
                 .lock()
                 .map_err(|_| "AudioRing mutex poisoned".to_string())?;
-            guard
+            let chunks: Vec<AudioChunk> = guard
                 .iter()
                 .filter(|c| c.pts_hns + c.duration_hns >= start_hns && c.pts_hns <= end_hns)
                 .cloned()
-                .collect()
+                .collect();
+            guard.retain(|c| c.pts_hns > last_video_pts);
+            chunks
         };
 
         Ok(ReplaySnapshot {
