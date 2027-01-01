@@ -33,7 +33,7 @@ impl Default for Config {
             replay_fps: 30,
             replay_bitrate_kbps: 8000,
             replay_audio: true,
-            hold_ms: 1000,
+            hold_ms: 700,
         }
     }
 }

@@ -2,8 +2,8 @@
 
 一个为 Windows 版 **Dusklight**（《塞尔达传说：黄昏公主》PC 移植版）制作的纯原生轻量 DLL 代理补丁（`version.dll`），使用 **Nintendo Switch Pro 手柄**的截图键（Capture）复刻 Switch 原生体验：
 
-- **短按截图键**（< 1 秒松开）：瞬间截取 **仅限 Dusklight 窗口客户区** 的 PNG 截图（不截标题栏与窗口外任何内容），响 1 声提示音。
-- **长按截图键**（按住 ≥ 1 秒）：立刻将 **过去 30 秒** 的游戏画面与声音封装保存为 `.mp4` 回放视频，响 2 声提示音。
+- **短按截图键**（< 0.7 秒松开）：瞬间截取 **仅限 Dusklight 窗口客户区** 的 PNG 截图（不截标题栏与窗口外任何内容），响 1 声提示音。
+- **长按截图键**（按住 ≥ 0.7 秒）：立刻将 **过去 30 秒** 的游戏画面与声音封装保存为 `.mp4` 回放视频，响 2 声提示音。
 
 ## 特性
 
@@ -20,7 +20,7 @@
 3. （可选）用记事本打开 `dusklight_screenshot.ini` 修改截图/回放的保存目录或录制参数。
 4. 正常启动 `dusklight.exe` 即可：
    - **短按** Switch Pro 手柄截图键 → 保存 `Dusklight_YYYYMMDD_HHMMSS_mmm.png`
-   - **长按 1 秒** Switch Pro 手柄截图键 → 保存 `Dusklight_Replay_YYYYMMDD_HHMMSS.mp4`
+   - **长按 0.7 秒** Switch Pro 手柄截图键 → 保存 `Dusklight_Replay_YYYYMMDD_HHMMSS.mp4`
 
 > 提示：运行日志会自动写入同目录的 `dusklight_screenshot.log`，可用于确认插件加载状态与硬件编码器信息。
 
@@ -48,8 +48,8 @@ replay_bitrate_kbps=8000
 # 是否录制 Dusklight 进程音频（需 Windows 11 / Win10 2004+）
 replay_audio=true
 
-# 判定为长按保存回放的按住时长（毫秒）
-hold_ms=1000
+# 判定为长按保存回放的按住时长（毫秒，接近原版 Switch 的 0.7 秒手感）
+hold_ms=700
 ```
 
 ## 卸载方法
